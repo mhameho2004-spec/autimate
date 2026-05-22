@@ -1,0 +1,47 @@
+:root {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Autimate palette */
+  --autimate-accent: #45BB89;
+  --autimate-secondary: #767676;
+  --autimate-black: #000000;
+  --autimate-white: #ffffff;
+
+  --autimate-bg: var(--autimate-white);
+  --autimate-text: var(--autimate-black);
+  --autimate-muted-text: var(--autimate-secondary);
+  --autimate-surface: var(--autimate-white);
+  --autimate-border: rgba(0, 0, 0, 0.12);
+  --autimate-accent-soft: rgba(69, 187, 137, 0.14);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--autimate-bg);
+  color: var(--autimate-text);
+}
+
+body.dark-mode {
+  background-color: var(--autimate-black);
+  color: var(--autimate-white);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
