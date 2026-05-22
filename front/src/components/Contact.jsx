@@ -1,5 +1,5 @@
-import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 function Contact() {
   const { t } = useTranslation();
@@ -7,165 +7,148 @@ function Contact() {
     name: '',
     email: '',
     phone: '',
-    message: ''
+    message: '',
   });
+  const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert(t('contact.submit'));
+    setSubmitted(true);
     setFormData({ name: '', email: '', phone: '', message: '' });
+    setTimeout(() => setSubmitted(false), 4000);
   };
 
   return (
-    <section id="contact" className="contact-section">
-      <div className="contact-wrapper">
-        <div className="contact-header">
-          <h2 className="section-title">{t('contact.title')}</h2>
-          <p className="section-subtitle">{t('contact.subtitle')}</p>
-        </div>
+    <section id="contact" className="contact section">
+      <div className="container">
+        <div className="contact-card reveal">
+          <div className="contact-info">
+            <span className="eyebrow">
+              <span className="dot" />
+              {t('contact.eyebrow')}
+            </span>
+            <h2 className="section-title">{t('contact.title')}</h2>
+            <p>{t('contact.subtitle')}</p>
 
-        <div className="contact-container">
-          {/* Contact Info Cards */}
-          {/* <div className="contact-info-grid">
-            <div className="contact-card">
-              <div className="contact-card-icon email-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                </svg>
-              </div>
-              <h4>{t('contact.email')}</h4>
-              <p>autimate@gmail.com</p>
-              <a href="mailto:autimate@gmail.com" className="contact-link">
-                {t('contact.sendEmail') || 'Send Email'}
-              </a>
-            </div>
-
-            <div className="contact-card">
-              <div className="contact-card-icon phone-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
-                </svg>
-              </div>
-              <h4>{t('contact.phone')}</h4>
-              <p>+20 1228040614</p>
-              <a href="tel:+201234567890" className="contact-link">
-                {t('contact.callNow') || 'Call Now'}
-              </a>
-            </div>
-
-            <div className="contact-card">
-              <div className="contact-card-icon location-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-              </div>
-              <h4>{t('contact.address')}</h4>
-              <p>{t('contact.addressText')}</p>
-              <a href="#" className="contact-link">
-                {t('contact.viewMap') || 'View on Map'}
-              </a>
-            </div>
-          </div> */}
-
-          {/* Contact Form */}
-          <div className="contact-form-wrapper">
-            <div className="form-header">
-              <h3>{t('contact.formTitle') || 'Send us a Message'}</h3>
-              <p>{t('contact.formSubtitle') || 'We\'ll get back to you within 24 hours'}</p>
-            </div>
-
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="name">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
-                      <circle cx="12" cy="7" r="4"/>
-                    </svg>
-                    {t('contact.name') || 'Name'}
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder={t('contact.namePlaceholder')}
-                    required
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="email">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                    </svg>
-                    {t('contact.email') || 'Email'}
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder={t('contact.emailPlaceholder')}
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="phone">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+            <div className="contact-channels">
+              <a href="mailto:autimate@gmail.com" className="contact-channel">
+                <span className="channel-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z" />
                   </svg>
-                  {t('contact.phone') || 'Phone'}
-                </label>
+                </span>
+                <span className="channel-meta">
+                  <span className="channel-label">{t('contact.emailLabel')}</span>
+                  <span className="channel-value">autimate@gmail.com</span>
+                </span>
+              </a>
+
+              <a href="tel:+201228040614" className="contact-channel">
+                <span className="channel-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <span className="channel-meta">
+                  <span className="channel-label">{t('contact.phoneLabel')}</span>
+                  <span className="channel-value">+20 122 804 0614</span>
+                </span>
+              </a>
+
+              <div className="contact-channel" style={{ cursor: 'default' }}>
+                <span className="channel-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <span className="channel-meta">
+                  <span className="channel-label">{t('contact.addressLabel')}</span>
+                  <span className="channel-value">{t('contact.addressText')}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            <div className="field-row">
+              <div className="field">
+                <label htmlFor="name">{t('contact.name')}</label>
                 <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  value={formData.phone}
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  value={formData.name}
                   onChange={handleChange}
-                  placeholder={t('contact.phonePlaceholder')}
+                  placeholder={t('contact.namePlaceholder')}
+                  autoComplete="name"
                 />
               </div>
 
-              <div className="form-group">
-                <label htmlFor="message">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
-                  </svg>
-                  {t('contact.message') || 'Message'}
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder={t('contact.messagePlaceholder')}
-                  rows="5"
+              <div className="field">
+                <label htmlFor="email">{t('contact.emailField')}</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
                   required
-                ></textarea>
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder={t('contact.emailPlaceholder')}
+                  autoComplete="email"
+                />
               </div>
+            </div>
 
-              <button type="submit" className="submit-button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <line x1="22" y1="2" x2="11" y2="13"/>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-                </svg>
-                {t('contact.submit')}
-              </button>
-            </form>
-          </div>
+            <div className="field">
+              <label htmlFor="phone">{t('contact.phoneField')}</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder={t('contact.phonePlaceholder')}
+                autoComplete="tel"
+              />
+            </div>
+
+            <div className="field">
+              <label htmlFor="message">{t('contact.message')}</label>
+              <textarea
+                id="message"
+                name="message"
+                required
+                value={formData.message}
+                onChange={handleChange}
+                placeholder={t('contact.messagePlaceholder')}
+                rows={5}
+              />
+            </div>
+
+            <button type="submit" className="btn btn-primary">
+              {submitted ? t('contact.sent') : t('contact.submit')}
+              <svg
+                className="arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+
+            <p className="form-fineprint">{t('contact.fineprint')}</p>
+          </form>
         </div>
       </div>
     </section>
@@ -173,4 +156,3 @@ function Contact() {
 }
 
 export default Contact;
-
