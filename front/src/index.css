@@ -1,47 +1,250 @@
+/* =========================================================
+   Autimate — Design Tokens & Base Reset
+   Light-first tokens with refined dark-mode overrides.
+   ========================================================= */
+
 :root {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  /* Brand */
+  --brand-50: #eef0ff;
+  --brand-100: #dde2ff;
+  --brand-200: #b7c0ff;
+  --brand-300: #8e9bff;
+  --brand-400: #6f7eff;
+  --brand-500: #4f60f5;
+  --brand-600: #3d4fe0;
+  --brand-700: #2f3fb8;
+  --brand-800: #232f8c;
 
-  /* Autimate palette */
-  --autimate-accent: #45BB89;
-  --autimate-secondary: #767676;
-  --autimate-black: #000000;
-  --autimate-white: #ffffff;
+  --accent-300: #f1d8a4;
+  --accent-400: #e3c28d;
+  --accent-500: #cfa86b;
+  --accent-600: #b08a4f;
 
-  --autimate-bg: var(--autimate-white);
-  --autimate-text: var(--autimate-black);
-  --autimate-muted-text: var(--autimate-secondary);
-  --autimate-surface: var(--autimate-white);
-  --autimate-border: rgba(0, 0, 0, 0.12);
-  --autimate-accent-soft: rgba(69, 187, 137, 0.14);
+  /* Neutrals — light mode */
+  --bg: #fafafb;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f3f4f8;
+  --bg-inverse: #0b1020;
 
+  --surface: #ffffff;
+  --surface-2: #f7f8fb;
+  --surface-3: #eef0f5;
+
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-bright: rgba(15, 23, 42, 0.24);
+
+  --text: #0b1020;
+  --text-secondary: #3a4358;
+  --text-muted: #6b7385;
+  --text-faint: #99a0b1;
+  --text-inverse: #ffffff;
+
+  --ring: rgba(79, 96, 245, 0.32);
+  --shadow-color: 12 18 40;
+
+  /* Effects */
+  --shadow-sm: 0 1px 2px rgba(var(--shadow-color) / 0.05);
+  --shadow-md: 0 6px 18px -8px rgba(var(--shadow-color) / 0.12),
+    0 2px 6px -2px rgba(var(--shadow-color) / 0.06);
+  --shadow-lg: 0 22px 60px -30px rgba(var(--shadow-color) / 0.32),
+    0 8px 20px -10px rgba(var(--shadow-color) / 0.12);
+  --shadow-glow: 0 0 0 1px rgba(79, 96, 245, 0.12),
+    0 30px 60px -30px rgba(79, 96, 245, 0.35);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 9999px;
+
+  /* Spacing scale (rem) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Layout */
+  --container: 1200px;
+  --container-wide: 1320px;
+  --container-narrow: 880px;
+  --gutter: clamp(1.25rem, 4vw, 2rem);
+  --section-y: clamp(4.5rem, 9vw, 7.5rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-1: 160ms;
+  --duration-2: 260ms;
+  --duration-3: 420ms;
+  --duration-4: 620ms;
+
+  /* Typography */
+  --font-sans: "Inter", "Manrope", system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-arabic: "Cairo", "Inter", system-ui, sans-serif;
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
+
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "ss02", "cv11";
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+}
+
+/* Arabic uses Cairo by default */
+html[dir="rtl"],
+html[lang="ar"] {
+  --font-sans: var(--font-arabic);
+  --font-display: var(--font-arabic);
+}
+
+/* ===== Dark mode ===== */
+body.dark-mode {
+  --bg: #070b16;
+  --bg-elevated: #0c1224;
+  --bg-subtle: #0a0f1e;
+  --bg-inverse: #ffffff;
+
+  --surface: #0e1528;
+  --surface-2: #131b32;
+  --surface-3: #1a2440;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-bright: rgba(255, 255, 255, 0.22);
+
+  --text: #eef1f8;
+  --text-secondary: #c2c9da;
+  --text-muted: #8b93a8;
+  --text-faint: #5f6781;
+  --text-inverse: #0b1020;
+
+  --shadow-color: 0 0 0;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px -10px rgba(0, 0, 0, 0.55),
+    0 2px 8px -4px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 30px 80px -40px rgba(0, 0, 0, 0.75),
+    0 12px 24px -12px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 0 1px rgba(110, 124, 255, 0.2),
+    0 40px 80px -40px rgba(110, 124, 255, 0.4);
+
+  color-scheme: dark;
+}
+
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  margin: 0;
-  min-width: 320px;
   min-height: 100vh;
-  background-color: var(--autimate-bg);
-  color: var(--autimate-text);
-}
-
-body.dark-mode {
-  background-color: var(--autimate-black);
-  color: var(--autimate-white);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  overflow-x: hidden;
+  transition: background-color var(--duration-3) var(--ease-out),
+    color var(--duration-3) var(--ease-out);
 }
 
 #root {
   width: 100%;
   min-height: 100vh;
+  isolation: isolate;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--brand-500);
+  color: #fff;
+}
+
+/* Focus rings for accessibility */
+:focus-visible {
+  outline: 2px solid var(--brand-400);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Scrollbar (subtle) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-bright);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
